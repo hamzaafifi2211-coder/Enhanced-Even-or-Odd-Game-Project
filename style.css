@@ -1,0 +1,372 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
+
+:root {
+  --bg-void: #050711;
+  --surface: rgba(13, 18, 36, 0.72);
+  --surface-elevated: rgba(20, 28, 56, 0.82);
+  --aurora-1: #00f5d4;
+  --aurora-2: #00bbf9;
+  --aurora-3: #9b5de5;
+  --aurora-4: #f15bb5;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* خلفية شفق قطبي متحركة ناعمة */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  filter: blur(115px);
+  opacity: 0.32;
+  z-index: -1;
+  pointer-events: none;
+  animation: auroraFloat 10s ease-in-out infinite alternate;
+}
+
+body::before {
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, var(--aurora-1), var(--aurora-2));
+}
+
+body::after {
+  bottom: -130px;
+  right: -100px;
+  background: radial-gradient(circle, var(--aurora-3), var(--aurora-4));
+  animation-delay: -5s;
+}
+
+/* البطاقة الرئيسية مع إطار متدرج مضيء */
+.container {
+  width: 100%;
+  max-width: 445px;
+  background: var(--surface);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-radius: 28px;
+  padding: 36px 28px;
+  text-align: center;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.75),
+    0 0 40px rgba(0, 245, 212, 0.08);
+}
+
+/* شريط علوي هولوغرافي */
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 245, 212, 0.65),
+    rgba(0, 187, 249, 0.25),
+    rgba(155, 93, 229, 0.65),
+    rgba(241, 91, 181, 0.55)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* العنوان */
+h1 {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  background: linear-gradient(90deg, #00f5d4, #00bbf9, #c77dff, #f15bb5);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 6s linear infinite;
+}
+
+/* صندوق عرض الرقم */
+#numberDisplay {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  padding: 24px 18px;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(6, 10, 23, 0.92), rgba(18, 25, 52, 0.85));
+  border: 1px solid rgba(0, 245, 212, 0.28);
+  color: #ffffff;
+  box-shadow:
+    inset 0 2px 15px rgba(255, 255, 255, 0.05),
+    inset 0 -10px 25px rgba(0, 0, 0, 0.7),
+    0 12px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+#numberDisplay:hover {
+  transform: translateY(-2px) scale(1.015);
+  border-color: rgba(0, 187, 249, 0.6);
+  box-shadow:
+    inset 0 2px 15px rgba(255, 255, 255, 0.08),
+    0 0 25px rgba(0, 187, 249, 0.22);
+}
+
+/* أزرار اللعبة */
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+button {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+/* موجة لمعان تمر فوق الأزرار عند التحويم */
+button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+}
+
+button:hover::after {
+  left: 150%;
+}
+
+button:active {
+  transform: scale(0.95) !important;
+}
+
+#evenBtn,
+#oddBtn {
+  padding: 16px 14px;
+  font-size: 1.12rem;
+}
+
+#evenBtn {
+  background: linear-gradient(135deg, #00b894 0%, #00cec9 50%, #0984e3 100%);
+  background-size: 150% 150%;
+  box-shadow: 0 10px 26px rgba(0, 206, 201, 0.32);
+}
+
+#evenBtn:hover {
+  transform: translateY(-3px);
+  background-position: right center;
+  box-shadow: 0 14px 32px rgba(0, 206, 201, 0.5);
+}
+
+#oddBtn {
+  background: linear-gradient(135deg, #ff416c 0%, #c026d3 55%, #7c3aed 100%);
+  background-size: 150% 150%;
+  box-shadow: 0 10px 26px rgba(255, 65, 108, 0.32);
+}
+
+#oddBtn:hover {
+  transform: translateY(-3px);
+  background-position: right center;
+  box-shadow: 0 14px 32px rgba(255, 65, 108, 0.5);
+}
+
+/* رسالة النتيجة */
+#result {
+  min-height: 30px;
+  margin-bottom: 18px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fde047;
+  text-shadow: 0 0 16px rgba(253, 224, 71, 0.35);
+  animation: fadeUp 0.25s ease;
+}
+
+/* مجموعات الإحصائيات والوقت والمحاولات */
+.streak-counter,
+.game-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.streak-counter p,
+.game-info p {
+  background: var(--surface-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 13px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.streak-counter span,
+.game-info span {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+#currentStreak {
+  color: #00f5d4;
+  text-shadow: 0 0 12px rgba(0, 245, 212, 0.4);
+}
+
+#highestStreak {
+  color: #e879f9;
+  text-shadow: 0 0 12px rgba(232, 121, 249, 0.4);
+}
+
+#timer {
+  color: #facc15;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+}
+
+#attemptsLeft {
+  color: #fb7185;
+  text-shadow: 0 0 12px rgba(251, 113, 133, 0.4);
+}
+
+/* زر إعادة اللعبة */
+#resetBtn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  font-size: 0.98rem;
+  background: rgba(30, 41, 69, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+#resetBtn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 245, 212, 0.55);
+  box-shadow: 0 8px 22px rgba(0, 245, 212, 0.16);
+}
+
+/* رسالة انتهاء اللعبة */
+#gameOverMessage {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #fecdd3;
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.28), rgba(159, 18, 57, 0.22));
+  border: 1px solid rgba(251, 113, 133, 0.65);
+  box-shadow: 0 0 30px rgba(225, 29, 72, 0.3);
+  animation: gameOverPulse 0.5s ease-in-out;
+}
+
+@keyframes auroraFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(35px, 25px) scale(1.12);
+  }
+}
+
+@keyframes textShine {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gameOverPulse {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+@media (max-width: 390px) {
+  .container {
+    padding: 26px 18px;
+    border-radius: 22px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  #numberDisplay {
+    font-size: 1.6rem;
+    padding: 18px 14px;
+  }
+
+  .buttons {
+    grid-template-columns: 1fr;
+  }
+}
